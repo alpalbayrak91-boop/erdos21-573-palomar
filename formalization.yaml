@@ -1,0 +1,246 @@
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 21 (Erdős–Lovász Lower Bound) and Erdős Problem 573 ({C_4, C_5}-Free Extremal Upper Bound)"
+  description: >-
+    Standalone Lean 4 formalization proving two solved extremal combinatorics
+    statements from google-deepmind/formal-conjectures:
+    (1) Erdos21.erdos_21.variants.lower, the Erdős–Lovász (1975) lower bound
+    (8/3)n - 3 <= f(n) for all n >= 0, where f(n) is the minimum cardinality of
+    an intersecting family of n-element subsets of N such that every subset of
+    size at most n - 1 is disjoint from at least one member of the family; and
+    (2) Erdos573.erdos_573.variants.c4_c5, the Erdős–Simonovits (1982) upper
+    bound ex(n; {C_4, C_5}) <= (n/2)^(3/2) + O(n) on the maximum number of
+    edges in a simple graph on n vertices containing neither C_4 nor C_5 as a
+    subgraph, established unconditionally for all n >= 0 with explicit linear
+    constant C = 2.
+  authors:
+    - "Alp Albayrak"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Alp Albayrak"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C35", "05D05", "05C65"]
+
+sources:
+  - title: "Problems and results on 3-chromatic hypergraphs and some related questions"
+    authors:
+      - "Paul Erdős"
+      - "László Lovász"
+    id: "https://users.renyi.hu/~p_erdos/1975-34.pdf"
+    type: "paper"
+    location: "Infinite and Finite Sets (Colloq. Math. Soc. János Bolyai, Vol. 10, Keszthely, 1973), North-Holland (1975), 609-627"
+    relationship: "independently-proves"
+    license: "unknown"
+    author_endorsement: "not-contacted"
+    note: >-
+      Establishes the lower bound (8/3)n - 3 <= f(n) for intersecting n-uniform
+      hypergraphs of covering number n. The Lean proof in
+      Erdos21And573/Erdos21Lower.lean peels vertices of degree >= 4 and bounds
+      residual intersecting subfamilies J of maximum degree <= 3 inductively by
+      constructing hitting sets T with 6|T| <= 2|J| + n + 4; it was written
+      independently without line-by-line comparison to the original paper.
+  - title: "Compactness results in extremal graph theory"
+    authors:
+      - "Paul Erdős"
+      - "Miklós Simonovits"
+    id: "doi:10.1007/BF02579234"
+    type: "paper"
+    location: "Combinatorica 2 (1982), 275-288"
+    relationship: "independently-proves"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: >-
+      States ex(n; {C_4, C_5}) = (n/2)^(3/2) + O(n). Following
+      FormalConjectures/ErdosProblems/573.lean verbatim, only the upper bound
+      is formalized in Erdos573.erdos_573.variants.c4_c5, proved independently
+      here for all n >= 0 with explicit constant C = 2.
+  - title: "An inequality for symmetric nonnegative matrices"
+    authors:
+      - "G. R. Blakley"
+      - "Prabir Roy"
+    id: "doi:10.1090/S0002-9904-1965-11241-1"
+    type: "paper"
+    location: "Bulletin of the American Mathematical Society 71 (1965), 218-221"
+    relationship: "adapts"
+    license: "unknown"
+    author_endorsement: "not-contacted"
+    note: >-
+      Supplies the cubic 3-walk lower bound (2|E|)^3 <= n^2 sum_{(u,v)} d(u)d(v),
+      adapted in Erdos21And573/Erdos573C4C5.lean via the elementary rational
+      edge-weight inequality 3 <= d_u d_v / t^2 + t / d_u + t / d_v without
+      spectral decomposition.
+  - title: "On a problem of K. Zarankiewicz"
+    authors:
+      - "Tamás Kővári"
+      - "Vera T. Sós"
+      - "Pál Turán"
+    id: "https://eudml.org/doc/210011"
+    type: "paper"
+    location: "Colloquium Mathematicum 3 (1954), 50-57"
+    relationship: "adapts"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: >-
+      Supplies the C_4-free cherry double-counting inequality
+      sum_v d(v)(d(v) - 1) <= n(n - 1) used in kst_degree_sq_sum_bound.
+  - title: "Erdős Problem 21 and Erdős Problem 573"
+    contributors:
+      - name: "Thomas Bloom"
+        role: "maintainer of erdosproblems.com"
+    id: "https://www.erdosproblems.com/21"
+    type: "other"
+    location: "https://www.erdosproblems.com/573"
+    relationship: "background"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: >-
+      Problem statements, historical remarks, and references for Erdős Problem 21
+      and Erdős Problem 573.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/35e92bf1e2652d59a6f1a104cff7b81d001a6bc8/FormalConjectures/ErdosProblems/21.lean"
+    relationship: "builds-on"
+    note: >-
+      Verbatim source (Apache-2.0) of Erdos21.IsErdosLovaszFamily, Erdos21.f,
+      and the unproved target statement Erdos21.erdos_21.variants.lower.
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/35e92bf1e2652d59a6f1a104cff7b81d001a6bc8/FormalConjectures/ErdosProblems/573.lean"
+    relationship: "builds-on"
+    note: >-
+      Verbatim source (Apache-2.0) of Erdos573.cycleExtremalNumber and the
+      unproved target statement Erdos573.erdos_573.variants.c4_c5.
+  - id: "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/4fa208311ee06bdf9b6c487caebed095cf257abd/FormalConjecturesProofs/Erdos21FC.lean"
+    relationship: "independent"
+    note: >-
+      Parallel independent Lean 4 proof of Erdos21.erdos_21.variants.lower by
+      Skyler Niedzielski (Apache-2.0). Zero code was copied, and
+      Erdos573.erdos_573.variants.c4_c5 is not formalized in that repository.
+  - id: "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos21.lean"
+    relationship: "independent"
+    note: >-
+      Prior Lean 4 formalization of Kahn's (1994) linear upper bound f(n) <= C*n
+      (Erdos21.erdos_21), rather than the Erdős–Lovász (8/3)n - 3 lower bound.
+      Zero code was copied.
+
+status:
+  scope: >-
+    Proved: (1) Erdos21.erdos_21.variants.lower ((8/3 : R) * n - 3 <= f n for
+    every n : N), including the nonemptiness witness
+    (Finset.range (2*n - 1)).powersetCard n for n >= 1 and degenerate cases
+    n = 0 (where IsErdosLovaszFamily 0 F is empty because S = emptySet violates
+    disjointness, so Nat.sInf gives f 0 = 0 and -3 <= 0) and n = 1; and
+    (2) Erdos573.erdos_573.variants.c4_c5 (exists C : R, eventually
+    cycleExtremalNumber {4, 5} n <= (n / 2)^(3/2) + C * n), deduced from the
+    explicit all-n bound erdos_573_c4_c5_real_all_n with C = 2.
+    Not formalized here: Kahn's upper bound f(n) <= C*n (erdos_21), the open
+    3n + O(1) conjecture (erdos_21.variants.three_n), exact small values
+    f(1)..f(5) (erdos_21.variants.small_values), the matching projective-plane
+    polarity lower bound ex(n; {C_4, C_5}) >= (n/2)^(3/2) - O(n), the bipartite
+    Kővári–Sós–Turán asymptotic (erdos_573.variants.kst), and the main {C_3, C_4}
+    statement (erdos_573).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos21.erdos_21.variants.lower"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos573.erdos_573.variants.c4_c5"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Google)", "Claude (Anthropic)"]
+      framework: "AlpLab Cloud Agent Hub, Google Antigravity, and Claude Code"
+      tool_setup: >-
+        AI coding agents wrote all Lean 4 proofs against Mathlib, ported the
+        repository to the standalone Palomar module layout on Lean v4.37.0-rc1
+        with narrow Mathlib submodule imports to bound leanexport memory below
+        2 GiB, and verified Solution against Challenge with lake comparator
+        across Lean's default kernel, NanoDa, and con-ron. No human edited the
+        Lean source.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "0 USD (subscription-based usage)"
+        hardware: "one cloud virtual machine, used for compilation"
+      prompting_notes: >-
+        The human maintainer asked the agents to formalize solved statements in
+        google-deepmind/formal-conjectures and package lengthy proofs as
+        standalone Palomar repositories with exact upstream statement fidelity.
+  spend_usd: "0 USD (subscription-based usage)"
+  notes: >-
+    Produced by AI agents and mechanically checked by Lean, NanoDa, and con-ron.
+    The human author directed the work and is responsible for this repository,
+    but has not independently reviewed the Lean proofs line by line.
+
+fidelity:
+  divergences: >-
+    Identical verbatim to Erdos21.IsErdosLovaszFamily, Erdos21.f,
+    Erdos21.erdos_21.variants.lower, Erdos573.cycleExtremalNumber, and
+    Erdos573.erdos_573.variants.c4_c5 in google-deepmind/formal-conjectures
+    (importing narrow Mathlib submodules directly in Challenge.lean instead of
+    FormalConjecturesUtil). At n = 0, no finite family satisfies
+    IsErdosLovaszFamily 0 F because S = emptySet has card 0 <= 0 - 1, so
+    Nat.sInf returns 0 and (8/3)*0 - 3 <= 0 holds trivially; for n >= 1 the
+    witness set is nonempty (powersetCard n of Finset.range (2*n - 1)), and
+    quantifying F over Finset (Finset N) matches finite hypergraphs because
+    disjointness against sets of size <= n - 1 reduces to subsets of the finite
+    union F.biUnion id. Relative to Erdős and Simonovits (1982), who state
+    ex(n; {C_4, C_5}) = (n/2)^(3/2) + O(n), Erdos573.erdos_573.variants.c4_c5
+    states only the asymptotic upper bound (proved here for all n >= 0 with
+    C = 2); on Fin n, the empty graph always witnesses nonemptiness of the
+    filtered Finset in cycleExtremalNumber {4, 5} n.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Definitions and theorem declarations in Challenge.lean were compared
+    character-for-character with FormalConjectures/ErdosProblems/21.lean and
+    FormalConjectures/ErdosProblems/573.lean at commit
+    35e92bf1e2652d59a6f1a104cff7b81d001a6bc8. lake comparator from Lean
+    v4.37.0-rc1 accepted Solution against Challenge across Lean's default
+    kernel, NanoDa, and con-ron, confirming only propext, Classical.choice,
+    and Quot.sound. No human line-by-line proof review has been performed.
+
+alignment:
+  namespaces:
+    - "Erdos21"
+    - "Erdos573"
+  statements:
+    - source: "Erdős and Lovász (1975), as stated in FormalConjectures/ErdosProblems/21.lean"
+      lean: "Erdos21.erdos_21.variants.lower"
+      module: "Solution"
+      status: "proved"
+      note: "Statement and definitions IsErdosLovaszFamily, f identical to formal-conjectures."
+    - source: "Erdős and Simonovits (1982) upper bound, as stated in FormalConjectures/ErdosProblems/573.lean"
+      lean: "Erdos573.erdos_573.variants.c4_c5"
+      module: "Solution"
+      status: "proved"
+      note: "Statement and definition cycleExtremalNumber identical to formal-conjectures (upper bound half of ex(n; {C_4, C_5}) = (n/2)^(3/2) + O(n))."
+
+acknowledgements: >-
+  Mathlib; Paul Erdős, László Lovász, Miklós Simonovits, G. R. Blakley,
+  Prabir Roy, Tamás Kővári, Vera T. Sós, and Pál Turán;
+  google-deepmind/formal-conjectures for the target statements and definitions;
+  Thomas Bloom's erdosproblems.com; Skyler Niedzielski
+  (ChironTheCentaur/formal-conjectures-proofs) and plby/lean-proofs for related
+  Lean 4 formalizations on Erdős Problem 21.
