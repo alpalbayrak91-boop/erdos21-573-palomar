@@ -1,0 +1,42 @@
+# Erdős Problem 21 (Erdős–Lovász Lower Bound) and Erdős Problem 573 ({C_4, C_5}-Free Extremal Upper Bound)
+
+> Standalone machine-checked Lean 4 + Mathlib proofs of two solved extremal combinatorics theorems from `google-deepmind/formal-conjectures` (commit `35e92bf1e2652d59a6f1a104cff7b81d001a6bc8`), packaged in the Palomar v0.4 layout and verified with `lake comparator` (Lean default kernel, NanoDa, and `con-ron`).
+
+## Proved Theorems & Scope
+
+- `Erdos21.erdos_21.variants.lower` (`Erdos21And573/Erdos21Lower.lean`, 513 lines): Proves `(8/3 : ℝ) * n - 3 <= f n` for all `n : ℕ` (Erdős–Lovász, 1975), where `f n` is the minimal cardinality of an intersecting `n`-uniform family `F` such that every set `S` with `|S| <= n - 1` is disjoint from at least one member of `F`.
+- `Erdos573.erdos_573.variants.c4_c5` (`Erdos21And573/Erdos573C4C5.lean`, 815 lines): Proves `∃ C : ℝ, ∀ᶠ n in Filter.atTop, (cycleExtremalNumber {4, 5} n : ℝ) <= (n / 2 : ℝ) ^ (3 / 2 : ℝ) + C * n` (Erdős–Simonovits, 1982 upper bound), deduced from the unconditional all-`n` bound `Erdos573.erdos_573_c4_c5_real_all_n` with explicit constant `C = 2`.
+- Zero `sorry` (`sorry_count: 0`, `sorry_in_definitions: 0`); standard axioms only (`propext`, `Classical.choice`, `Quot.sound`).
+- Out of scope / NOT formalized here: Kahn's upper bound `erdos_21`, the open `3n + O(1)` conjecture `erdos_21.variants.three_n`, exact small values `erdos_21.variants.small_values`, the matching polarity-graph lower bound `ex(n; {C_4, C_5}) >= (n/2)^(3/2) - O(n)`, `erdos_573.variants.kst`, and `erdos_573`.
+
+## Key Files
+
+- [README.md](README.md): Mathematical overview, edge-case alignment, proof outline, and references.
+- [Challenge.lean](Challenge.lean): Verbatim upstream definitions (`Erdos21.IsErdosLovaszFamily`, `Erdos21.f`, `Erdos573.cycleExtremalNumber`) and target theorem statements with `sorry`.
+- [Solution.lean](Solution.lean): Root solution module exporting the proved declarations for `lake comparator`.
+- [Erdos21And573.lean](Erdos21And573.lean): Umbrella Lean module importing both proof files.
+- [Erdos21And573/Erdos21Lower.lean](Erdos21And573/Erdos21Lower.lean): Complete proof of `Erdos21.erdos_21.variants.lower` (degree-4 peeling, degree-<=3 transversal induction).
+- [Erdos21And573/Erdos573C4C5.lean](Erdos21And573/Erdos573C4C5.lean): Complete proof of `Erdos573.erdos_573.variants.c4_c5` (Kővári–Sós–Turán cherry bound, elementary Blakley–Roy cubic inequality, `{C_4, C_5}`-free second-neighborhood packing).
+- [comparator.json](comparator.json): Palomar `lake comparator` configuration (`enable_nanoda: true`, permitted axioms).
+- [formalization.yaml](formalization.yaml): Palomar v0.4 provenance, alignment, and review metadata.
+- [lakefile.toml](lakefile.toml) & [lean-toolchain](lean-toolchain): Lean `v4.37.0-rc1` and pinned Mathlib (`6ebcce37335bcb6bca64596e5d57bb3035648030`) build configuration.
+- [CITATION.cff](CITATION.cff): Machine-readable citation metadata (CFF 1.2.0).
+
+## Verification Commands
+
+```bash
+python3 scripts/check-lean-sources.py
+lake exe cache get
+lake build
+./scripts/verify-comparator.sh
+ruby test/validate_formalization_test.rb
+ruby scripts/validate-formalization.rb
+```
+
+## Provenance, License & Author
+
+- Author & Responsible Maintainer: Alp Albayrak (ORCID: https://orcid.org/0009-0008-9737-4477)
+- Repository: https://github.com/alpalbayrak91-boop/erdos21-573-palomar
+- License: Apache-2.0 ([LICENSE](LICENSE))
+- Provenance disclosure: Lean proofs were authored by AI coding agents and mechanically verified by Lean, NanoDa, and `con-ron`; no human line-by-line proof review was performed (see [formalization.yaml](formalization.yaml)).
+- Zenodo DOI: None assigned as of 2026-12-16.
