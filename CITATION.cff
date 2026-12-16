@@ -1,0 +1,82 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 formalization, please cite it using the metadata below."
+type: software
+title: "Erdős Problem 21 (Erdős–Lovász Lower Bound) and Erdős Problem 573 ({C_4, C_5}-Free Extremal Upper Bound) in Lean 4"
+version: "0.1.0"
+date-released: "2026-12-06"
+license: "Apache-2.0"
+repository-code: "https://github.com/alpalbayrak91-boop/erdos21-573-palomar"
+url: "https://github.com/alpalbayrak91-boop/erdos21-573-palomar"
+authors:
+  - family-names: "Albayrak"
+    given-names: "Alp"
+    orcid: "https://orcid.org/0009-0008-9737-4477"
+abstract: >-
+  Standalone machine-checked Lean 4 and Mathlib formalization proving two
+  solved extremal combinatorics theorems from google-deepmind/formal-conjectures
+  (commit 35e92bf1e2652d59a6f1a104cff7b81d001a6bc8): (1) Erdos21.erdos_21.variants.lower,
+  establishing the Erdős–Lovász (1975) lower bound (8/3)n - 3 <= f(n) for all n >= 0,
+  and (2) Erdos573.erdos_573.variants.c4_c5, establishing the Erdős–Simonovits (1982)
+  {C_4, C_5}-free extremal upper bound ex(n; {C_4, C_5}) <= (n/2)^(3/2) + O(n)
+  unconditionally for all n >= 0 with explicit constant C = 2.
+  Verified with zero sorry and standard Lean axioms (propext, Classical.choice,
+  Quot.sound) via lake comparator (Lean kernel, NanoDa, and con-ron).
+keywords:
+  - lean4
+  - mathlib
+  - extremal-combinatorics
+  - hypergraphs
+  - erdos-problems
+  - formal-conjectures
+  - palomar
+references:
+  - type: conference-paper
+    title: "Problems and results on 3-chromatic hypergraphs and some related questions"
+    authors:
+      - family-names: "Erdős"
+        given-names: "Paul"
+      - family-names: "Lovász"
+        given-names: "László"
+    year: 1975
+    url: "https://users.renyi.hu/~p_erdos/1975-34.pdf"
+  - type: article
+    title: "Compactness results in extremal graph theory"
+    authors:
+      - family-names: "Erdős"
+        given-names: "Paul"
+      - family-names: "Simonovits"
+        given-names: "Miklós"
+    journal: "Combinatorica"
+    volume: 2
+    start: 275
+    end: 288
+    year: 1982
+    doi: "10.1007/BF02579234"
+  - type: article
+    title: "An inequality for symmetric nonnegative matrices"
+    authors:
+      - family-names: "Blakley"
+        given-names: "G. R."
+      - family-names: "Roy"
+        given-names: "Prabir"
+    journal: "Bulletin of the American Mathematical Society"
+    volume: 71
+    start: 218
+    end: 221
+    year: 1965
+    doi: "10.1090/S0002-9904-1965-11241-1"
+  - type: article
+    title: "On a problem of K. Zarankiewicz"
+    authors:
+      - family-names: "Kővári"
+        given-names: "Tamás"
+      - family-names: "Sós"
+        given-names: "Vera T."
+      - family-names: "Turán"
+        given-names: "Pál"
+    journal: "Colloquium Mathematicum"
+    volume: 3
+    start: 50
+    end: 57
+    year: 1954
+    url: "https://eudml.org/doc/210011"
